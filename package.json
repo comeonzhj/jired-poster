@@ -1,7 +1,7 @@
 {
   "name": "jike-poster",
   "version": "1.0.0",
-  "description": "即刻发布助手 - Mac 桌面应用",
+  "description": "即红发布助手 - Mac 桌面应用",
   "main": "electron/main.js",
   "scripts": {
     "dev": "vite",
@@ -37,7 +37,7 @@
   },
   "build": {
     "appId": "com.jike.poster",
-    "productName": "即刻发布助手",
+    "productName": "即红发布助手",
     "mac": {
       "category": "public.app-category.social-networking",
       "target": "dmg",

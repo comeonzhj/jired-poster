@@ -34,7 +34,7 @@ export default function LoginPanel({ onLogin }: LoginPanelProps) {
   return (
     <div className="p-6 space-y-4">
       <div className="text-center space-y-2">
-        <h2 className="text-light text-xl font-medium">欢迎使用即刻发布助手</h2>
+        <h2 className="text-light text-xl font-medium">欢迎使用即红发布助手</h2>
         <p className="text-gray text-sm">请先配置即刻 Access Token</p>
       </div>
 

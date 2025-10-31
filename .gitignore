@@ -6,6 +6,21 @@ dist-electron
 .env.local
 *.local
 
+# Electron build
+release/
+build/
+resources/python/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+electron/xhs/dist/
+electron/xhs/build/
+*.spec
+
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[cod]

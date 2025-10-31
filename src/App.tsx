@@ -62,7 +62,7 @@ function App() {
       <div className="flex items-center justify-between px-4 py-3 bg-dark border-b border-gray/20">
         <div className="flex items-center gap-2">
           <div className="w-2 h-2 rounded-full bg-accent"></div>
-          <span className="text-light text-sm font-medium">即刻发布助手</span>
+          <span className="text-light text-sm font-medium">即红发布助手</span>
         </div>
         <div className="flex items-center gap-2">
           <button

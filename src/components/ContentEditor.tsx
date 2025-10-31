@@ -43,7 +43,7 @@ export default function ContentEditor({ config }: ContentEditorProps) {
 
     if (imageItems.length > 0) {
       e.preventDefault()
-      const newImages: ImageFile[] = await Promise.all(
+      const newImages: ImageFile[] = (await Promise.all(
         imageItems.map((item) => {
           const file = item.getAsFile()
           if (!file) return null
@@ -52,8 +52,8 @@ export default function ContentEditor({ config }: ContentEditorProps) {
             preview: URL.createObjectURL(file),
           }
         })
-      )
-      setImages([...images, ...newImages.filter(Boolean) as ImageFile[]])
+      )).filter((img): img is ImageFile => img !== null)
+      setImages([...images, ...newImages])
     }
   }
 

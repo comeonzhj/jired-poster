@@ -44,12 +44,17 @@ def build_executable():
     print("正在打包 Python 脚本...")
     
     # 使用 pyinstaller 打包
+    # 排除 Qt 相关包，避免冲突
     cmd = [
         sys.executable, "-m", "PyInstaller",
         "--onefile",
         "--name", "xhs-cli",
         "--hidden-import", "xhs",
         "--hidden-import", "xhs.help",
+        "--exclude-module", "PyQt5",
+        "--exclude-module", "PyQt6",
+        "--exclude-module", "PySide2",
+        "--exclude-module", "PySide6",
         "--add-data", f"{os.path.join(script_dir, 'xhs-lib')}{os.pathsep}xhs-lib",
         xhs_cli_path
     ]
