@@ -41,6 +41,12 @@ class XhsElectron {
         // 使用打包的可执行文件
         commandPath = this.executablePath
         commandArgs = []
+        
+        // 验证可执行文件是否存在
+        if (!fsSync.existsSync(commandPath)) {
+          reject(new Error(`Python 可执行文件不存在: ${commandPath}`))
+          return
+        }
       } else {
         // 使用系统 Python + 脚本路径
         commandPath = this.pythonPath
@@ -50,11 +56,18 @@ class XhsElectron {
         }
         // 确保脚本路径是绝对路径
         commandArgs = [path.isAbsolute(this.scriptPath) ? this.scriptPath : path.resolve(this.scriptPath)]
+        
+        // 验证脚本是否存在
+        if (!fsSync.existsSync(commandArgs[0])) {
+          reject(new Error(`Python 脚本不存在: ${commandArgs[0]}`))
+          return
+        }
       }
 
       console.log('Executing Python:', commandPath, commandArgs.join(' '))
+      console.log('Executable exists:', this.executablePath ? fsSync.existsSync(commandPath) : 'N/A')
       console.log('Script path:', this.scriptPath)
-      console.log('Script exists:', fsSync.existsSync(this.scriptPath))
+      console.log('Script exists:', this.scriptPath ? fsSync.existsSync(this.scriptPath) : 'N/A')
       console.log('Input data preview:', inputData.substring(0, 200))
 
       // 启动 Python 进程
@@ -63,8 +76,8 @@ class XhsElectron {
         shell: false
       }
       
-      // 只在有脚本路径时设置工作目录
-      if (this.scriptPath) {
+      // 只在有脚本路径时设置工作目录（生产环境使用打包的可执行文件时不需要）
+      if (this.scriptPath && fsSync.existsSync(this.scriptPath)) {
         spawnOptions.cwd = path.dirname(this.scriptPath)
       }
 

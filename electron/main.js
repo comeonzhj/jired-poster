@@ -15,12 +15,19 @@ function getPythonPath() {
     return 'python3'
   } else {
     // 生产环境：使用打包的 Python 可执行文件
+    // process.resourcesPath 指向应用资源目录（macOS: Contents/Resources）
     const pythonDir = path.join(process.resourcesPath, 'python')
-    if (process.platform === 'win32') {
-      return path.join(pythonDir, 'xhs-cli.exe')
-    } else {
-      return path.join(pythonDir, 'xhs-cli')
-    }
+    const executablePath = process.platform === 'win32' 
+      ? path.join(pythonDir, 'xhs-cli.exe')
+      : path.join(pythonDir, 'xhs-cli')
+    
+    console.log('Production Python path:', {
+      resourcesPath: process.resourcesPath,
+      pythonDir,
+      executablePath
+    })
+    
+    return executablePath
   }
 }
 
@@ -33,13 +40,33 @@ function initXhs() {
     pythonPath,
     scriptPath,
     isDev,
-    __dirname
+    __dirname,
+    resourcesPath: process.resourcesPath
   })
   
-  xhs = new XhsElectron({
-    pythonPath: pythonPath,
-    scriptPath: scriptPath
-  })
+  // 在生产环境中，使用 executablePath 指定打包的可执行文件
+  // 在开发环境中，使用 pythonPath + scriptPath
+  if (isDev) {
+    xhs = new XhsElectron({
+      pythonPath: pythonPath,
+      scriptPath: scriptPath
+    })
+  } else {
+    // 验证可执行文件是否存在
+    const fsSync = require('fs')
+    if (!fsSync.existsSync(pythonPath)) {
+      console.error(`Python executable not found: ${pythonPath}`)
+      // 如果找不到打包的可执行文件，尝试使用系统 Python作为后备
+      xhs = new XhsElectron({
+        pythonPath: 'python3',
+        scriptPath: path.join(__dirname, 'xhs', 'xhs_cli.py')
+      })
+    } else {
+      xhs = new XhsElectron({
+        executablePath: pythonPath  // 使用打包的可执行文件
+      })
+    }
+  }
 }
 
 function createWindow() {
