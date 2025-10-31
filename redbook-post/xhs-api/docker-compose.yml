@@ -1,0 +1,24 @@
+version: '3.8'
+
+services:
+  xhs-api:
+    build:
+      context: .
+      dockerfile: Dockerfile.full
+    container_name: xhs-api
+    ports:
+      - "5005:5005"
+    volumes:
+      - ./uploads:/app/uploads
+      # 如果需要挂载本地图片目录，取消下面的注释
+      # - /path/to/your/images:/app/images:ro
+    environment:
+      - FLASK_APP=app_full.py
+      - PYTHONUNBUFFERED=1
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5005/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
